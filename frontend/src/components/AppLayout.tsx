@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import ModelSelector from "./ModelSelector";
+import ThemeSelector from "./ThemeSelector";
 import {
   MessageSquare, Settings, Brain, Menu, X, ChevronRight,
   PanelLeftClose, PanelLeft, CheckCircle, XCircle, Server,
@@ -108,7 +109,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             onClick={() => { navigate("/"); setSidebarOpen(false); }}
             className="flex items-center gap-3 group"
           >
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center shadow-lg shadow-blue-600/10 transition-transform duration-200 group-hover:scale-105">
+            <div className="w-9 h-9 rounded-xl flex items-center justify-center shadow-lg transition-transform duration-200 group-hover:scale-105" style={{ background: "linear-gradient(135deg, var(--theme-gradient-from), var(--theme-gradient-to))", boxShadow: "0 4px 14px rgba(var(--theme-gradient-from-rgb), 0.2)" }}>
               <Brain className="w-5 h-5 text-white" />
             </div>
             <div>
@@ -148,21 +149,23 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                   w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium
                   transition-all duration-200 relative group
                   ${active
-                    ? "text-gray-900 bg-gradient-to-r from-blue-50 to-purple-50 border border-blue-200 shadow-sm"
+                    ? "text-gray-900 shadow-sm"
                     : "text-gray-600 hover:text-gray-700 hover:bg-gray-100 border border-transparent"
+                  }
+                  ${active ? "nav-item-active" : ""}
                   }
                 `}
               >
                 {/* Active indicator bar */}
                 {active && (
-                  <div className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-6 rounded-full bg-gradient-to-b from-blue-500 to-purple-500 shadow-[0_0_6px_rgba(99,102,241,0.2)]" />
+                  <div className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-6 rounded-full" style={{ background: "linear-gradient(to bottom, var(--theme-gradient-from), var(--theme-gradient-to))", boxShadow: "0 0 6px rgba(var(--theme-gradient-from-rgb),0.2)" }} />
                 )}
-                <span className={`${active ? "text-blue-600" : "text-gray-600 group-hover:text-gray-600"} transition-colors`}>
+                <span className={`transition-colors ${active ? "text-theme-primary" : "text-gray-600 group-hover:text-gray-600"}`} style={active ? { color: "var(--theme-primary)" } : {}}>
                   {item.icon}
                 </span>
                 <span>{item.label}</span>
                 {active && (
-                  <span className="ml-auto text-[9px] text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded-full border border-blue-200">
+                  <span className="ml-auto text-[9px] px-1.5 py-0.5 rounded-full border" style={{ color: "var(--theme-primary)", backgroundColor: "color-mix(in srgb, var(--theme-primary) 10%, white)", borderColor: "color-mix(in srgb, var(--theme-primary) 30%, transparent)" }}>
                     Active
                   </span>
                 )}
@@ -238,9 +241,10 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
               </nav>
             </div>
 
-            {/* Right: Status + Model Selector */}
+            {/* Right: Theme + Status + Model Selector */}
             <div className="flex items-center gap-3 shrink-0">
               <SystemStatusIndicator />
+              <ThemeSelector />
               <ModelSelector />
             </div>
           </div>
@@ -289,16 +293,16 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 onClick={() => navigate(item.path)}
                 className={`flex flex-col items-center gap-0.5 px-4 py-1.5 rounded-lg transition-all duration-200 ${
                   active
-                    ? "text-blue-600"
+                    ? "text-theme-primary"
                     : "text-gray-600 hover:text-gray-600"
                 }`}
               >
-                <span className={active ? "drop-shadow-[0_0_6px_rgba(59,130,246,0.15)]" : ""}>
+                <span className={active ? "drop-shadow-theme" : ""}>
                   {item.icon}
                 </span>
                 <span className="text-[9px] font-medium">{item.label}</span>
                 {active && (
-                  <div className="w-4 h-0.5 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 mt-0.5" />
+                  <div className="w-4 h-0.5 rounded-full mt-0.5" style={{ background: "linear-gradient(90deg, var(--theme-gradient-from), var(--theme-gradient-to))" }} />
                 )}
               </button>
             );

@@ -4,16 +4,30 @@
 
 :root {
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
-  --bg-primary: #ffffff;
-  --bg-secondary: #f5f5f7;
+
+  --theme-primary: #5b7cfa;
+  --theme-secondary: #8b6cf6;
+  --theme-accent: #16a34a;
+  --theme-bg: #f0f0f3;
+  --theme-surface: #ffffff;
+  --theme-border: rgba(0,0,0,0.1);
+  --theme-text: #111827;
+  --theme-text-muted: #6b7280;
+  --theme-gradient-from: #5b7cfa;
+  --theme-gradient-to: #8b6cf6;
+  --theme-gradient-from-rgb: 91,124,250;
+  --theme-gradient-to-rgb: 139,108,246;
+
+  --bg-primary: var(--theme-surface);
+  --bg-secondary: var(--theme-bg);
   --bg-tertiary: #e8e8ed;
-  --text-primary: #111827;
+  --text-primary: var(--theme-text);
   --text-secondary: #4b5563;
-  --text-tertiary: #6b7280;
-  --border-color: rgba(0, 0, 0, 0.1);
+  --text-tertiary: var(--theme-text-muted);
+  --border-color: var(--theme-border);
   --border-hover: rgba(0, 0, 0, 0.2);
-  --accent-blue: #5b7cfa;
-  --accent-purple: #8b6cf6;
+  --accent-blue: var(--theme-primary);
+  --accent-purple: var(--theme-secondary);
   --accent-green: #16a34a;
   --accent-amber: #d97706;
   --accent-pink: #e11d48;
@@ -65,7 +79,7 @@ body {
 
 /* Gradient text */
 .gradient-text {
-  background: linear-gradient(135deg, #5b7cfa 0%, #8b6cf6 100%);
+  background: linear-gradient(135deg, var(--theme-gradient-from) 0%, var(--theme-gradient-to) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -87,7 +101,7 @@ body {
 
 /* Glows */
 .glow-blue {
-  box-shadow: 0 0 30px rgba(91, 124, 250, 0.12), 0 0 60px rgba(91, 124, 250, 0.04);
+  box-shadow: 0 0 30px rgba(var(--theme-gradient-from-rgb), 0.12), 0 0 60px rgba(var(--theme-gradient-from-rgb), 0.04);
 }
 
 .glow-premium {
@@ -96,11 +110,11 @@ body {
 
 /* Backgrounds */
 .bg-apple-dark {
-  background: #f0f0f3;
+  background: var(--theme-bg);
 }
 
 .bg-apple-gradient {
-  background: linear-gradient(180deg, #ffffff 0%, #f0f0f3 100%);
+  background: linear-gradient(180deg, var(--theme-surface) 0%, var(--theme-bg) 100%);
 }
 
 .bg-premium-gradient {
@@ -135,7 +149,7 @@ body {
 .markdown-content ul { @apply list-disc pl-6 mb-3; }
 .markdown-content ol { @apply list-decimal pl-6 mb-3; }
 .markdown-content li { @apply mb-1; }
-.markdown-content a { @apply text-blue-600 underline hover:text-blue-500; }
+.markdown-content a { @apply underline hover:opacity-80; color: var(--theme-primary); }
 .markdown-content blockquote {
   @apply border-l-2 border-blue-500/30 pl-4 italic text-gray-500 my-3;
 }
@@ -162,9 +176,9 @@ body {
 
 .btn-apple-primary {
   @apply px-6 py-2.5 rounded-xl font-medium text-sm transition-all duration-200
-         bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500
-         text-white shadow-lg shadow-blue-600/15
-         active:scale-[0.98];
+         text-white shadow-lg active:scale-[0.98];
+  background: linear-gradient(135deg, var(--theme-gradient-from), var(--theme-gradient-to));
+  box-shadow: 0 4px 14px rgba(var(--theme-gradient-from-rgb), 0.25);
 }
 
 .btn-apple-premium {
@@ -240,7 +254,7 @@ body {
   @apply relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-200;
 }
 .toggle-apple[data-checked="true"] {
-  background: linear-gradient(135deg, #5b7cfa, #8b6cf6);
+  background: linear-gradient(135deg, var(--theme-gradient-from), var(--theme-gradient-to));
 }
 .toggle-apple[data-checked="false"] {
   background: rgba(0, 0, 0, 0.12);
@@ -381,7 +395,7 @@ body {
 /* Figma-style selection ring */
 .figma-focus-ring:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px rgba(91, 124, 250, 0.3), 0 0 0 4px rgba(91, 124, 250, 0.1);
+  box-shadow: 0 0 0 2px rgba(var(--theme-gradient-from-rgb), 0.3), 0 0 0 4px rgba(var(--theme-gradient-from-rgb), 0.1);
   border-radius: 8px;
 }
 
@@ -392,8 +406,9 @@ body {
 }
 
 .sidebar-nav-item.active {
-  @apply text-gray-900 bg-gradient-to-r from-blue-50 to-purple-50
-         border border-blue-200 shadow-sm;
+  @apply text-gray-900 shadow-sm;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--theme-gradient-from) 10%, white), color-mix(in srgb, var(--theme-gradient-to) 10%, white));
+  border-color: color-mix(in srgb, var(--theme-gradient-from) 30%, transparent);
 }
 
 .sidebar-nav-item.inactive {
@@ -415,7 +430,11 @@ body {
 }
 
 .bottom-nav-indicator {
-  @apply w-4 h-0.5 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 mt-0.5;
+  @apply mt-0.5;
+  width: 1rem;
+  height: 0.125rem;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--theme-gradient-from), var(--theme-gradient-to));
 }
 
 /* Safe area padding */
@@ -428,7 +447,19 @@ body {
   transition: transform 0.3s ease-in-out, width 0.3s ease-in-out;
 }
 
+/* Theme utilities */
+.text-theme-primary { color: var(--theme-primary); }
+.text-theme-secondary { color: var(--theme-secondary); }
+.bg-theme-primary { background-color: var(--theme-primary); }
+.border-theme-primary { border-color: var(--theme-primary); }
+.drop-shadow-theme { filter: drop-shadow(0 0 6px rgba(var(--theme-gradient-from-rgb), 0.15)); }
+
 /* Nav glow */
 .nav-glow {
   box-shadow: 0 0 8px rgba(99, 102, 241, 0.1);
+}
+
+.nav-item-active {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--theme-gradient-from) 10%, white), color-mix(in srgb, var(--theme-gradient-to) 10%, white));
+  border: 1px solid color-mix(in srgb, var(--theme-gradient-from) 30%, transparent);
 }
