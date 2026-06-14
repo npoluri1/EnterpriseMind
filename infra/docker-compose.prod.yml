@@ -1,0 +1,66 @@
+version: "3.9"
+
+services:
+  milvus:
+    image: milvusdb/milvus:latest
+    volumes:
+      - milvus_data:/var/lib/milvus
+    deploy:
+      resources:
+        limits:
+          memory: 8G
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: enterprisemind
+      POSTGRES_USER: enterprisemind
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+
+  neo4j:
+    image: neo4j:5-enterprise
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD}
+      NEO4J_ACCEPT_LICENSE_AGREEMENT: "yes"
+    volumes:
+      - neo4j_data:/data
+
+  redis:
+    image: redis:7-alpine
+
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    depends_on:
+      - milvus
+      - postgres
+      - neo4j
+      - redis
+    deploy:
+      replicas: 3
+      resources:
+        limits:
+          memory: 4G
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    deploy:
+      replicas: 2
+
+volumes:
+  milvus_data:
+  postgres_data:
+  neo4j_data:

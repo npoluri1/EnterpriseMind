@@ -1,0 +1,92 @@
+# ===========================================================================
+# EnterpriseMind - Backend Python Dependencies
+# ===========================================================================
+
+# --- Web Framework ---
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+python-multipart>=0.0.9
+websockets>=12.0
+
+# --- AI / LLM ---
+langchain>=0.3.0
+langchain-community>=0.3.0
+langchain-aws>=0.2.0
+langgraph>=0.2.0
+langgraph-checkpoint>=2.0.0
+langserve>=0.3.0
+openai>=1.50.0
+anthropic>=0.40.0
+boto3>=1.35.0
+litellm>=1.50.0
+
+# --- Vector Store ---
+pymilvus>=2.4.0
+sentence-transformers>=3.0.0
+
+# --- Graph Store ---
+neo4j>=5.25.0
+
+# --- Database ---
+sqlalchemy[asyncio]>=2.0.30
+asyncpg>=0.29.0
+alembic>=1.13.0
+redis[hiredis]>=5.1.0
+
+# --- Connectors ---
+atlassian-python-api>=3.41.0
+PyGithub>=2.4.0
+python-gitlab>=4.13.0
+httpx>=0.27.0
+aiohttp>=3.9.0
+aiosqlite>=0.20.0
+sqlalchemy-utils>=0.41.0
+
+# --- Cloud SDKs ---
+boto3>=1.35.0
+azure-identity>=1.18.0
+azure-mgmt-resource>=23.0.0
+azure-mgmt-compute>=33.0.0
+azure-mgmt-network>=25.0.0
+google-cloud-resource-manager>=1.12.0
+google-cloud-compute>=1.18.0
+google-auth>=2.35.0
+
+# --- On-Prem / SSH ---
+asyncssh>=2.16.0
+paramiko>=3.5.0
+fabric>=3.2.0
+
+# --- Code Parsing ---
+tree-sitter>=0.23.0
+tree-sitter-python>=0.23.0
+tree-sitter-java>=0.23.0
+tree-sitter-typescript>=0.23.0
+tree-sitter-go>=0.23.0
+pyyaml>=6.0.0
+
+# --- Document Processing ---
+beautifulsoup4>=4.12.0
+lxml>=5.2.0
+markdown>=3.6.0
+python-docx>=1.1.0
+unstructured>=0.15.0
+pypdf2>=3.0.0
+pdfplumber>=0.10.0
+pytesseract>=0.3.10
+pillow>=10.0.0
+
+# --- Scheduling ---
+apscheduler>=3.10.0
+
+# --- Utilities ---
+python-dotenv>=1.0.0
+tenacity>=9.0.0
+tqdm>=4.66.0
+rich>=13.7.0
+loguru>=0.7.2
+numpy>=1.26.0
+pandas>=2.2.0
+orjson>=3.10.0

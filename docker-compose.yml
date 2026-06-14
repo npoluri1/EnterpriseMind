@@ -1,0 +1,73 @@
+services:
+  milvus:
+    image: milvusdb/milvus:latest
+    ports:
+      - "19530:19530"
+    volumes:
+      - milvus_data:/var/lib/milvus
+    environment:
+      - MILVUS_CLUSTER_ENABLED=false
+    profiles:
+      - infrastructure
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: enterprisemind
+      POSTGRES_USER: enterprisemind
+      POSTGRES_PASSWORD: enterprisemind
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    profiles:
+      - infrastructure
+    restart: unless-stopped
+
+  neo4j:
+    image: neo4j:5-community
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      NEO4J_AUTH: neo4j/enterprisemind
+    volumes:
+      - neo4j_data:/data
+    profiles:
+      - infrastructure
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    profiles:
+      - infrastructure
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      LOCAL_MODE: "true"
+    env_file:
+      - .env
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend/nginx.conf:/etc/nginx/conf.d/default.conf
+    restart: unless-stopped
+
+volumes:
+  milvus_data:
+  postgres_data:
+  neo4j_data:

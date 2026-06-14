@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: enterprisemind-backend
+  namespace: enterprisemind
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: enterprisemind-backend
+  template:
+    metadata:
+      labels:
+        app: enterprisemind-backend
+    spec:
+      containers:
+        - name: backend
+          image: enterprisemind/backend:latest
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: enterprisemind-config
+            - secretRef:
+                name: enterprisemind-secrets
+          resources:
+            requests:
+              memory: "1Gi"
+              cpu: "500m"
+            limits:
+              memory: "4Gi"
+              cpu: "2"
+          livenessProbe:
+            httpGet:
+              path: /api/v1/health/live
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 15
+          readinessProbe:
+            httpGet:
+              path: /api/v1/health/ready
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: enterprisemind-backend
+  namespace: enterprisemind
+spec:
+  selector:
+    app: enterprisemind-backend
+  ports:
+    - port: 8000
+      targetPort: 8000
+  type: ClusterIP
